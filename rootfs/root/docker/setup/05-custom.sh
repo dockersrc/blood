@@ -65,7 +65,7 @@ __blood_die() {
 
 # - - - - - - - - - - - - - - - - - - - - - - - - -
 # Main script
-for CUSTOM_TOOL in curl jq sha256sum awk tar gzip find mktemp mkdir chmod mv ln rm uname clang head sed; do
+for CUSTOM_TOOL in curl jq sha256sum awk tar gzip find mktemp mkdir chmod mv ln rm uname clang head sed npm; do
   if ! command -v "$CUSTOM_TOOL" >/dev/null 2>&1; then
     __blood_die 69 "required command is unavailable: $CUSTOM_TOOL"
   fi
@@ -105,6 +105,40 @@ CUSTOM_ARCHIVE_FILE="$CUSTOM_TEMP_DIR/$CUSTOM_BLOOD_ARCHIVE"
 CUSTOM_ARCHIVE_LIST="$CUSTOM_TEMP_DIR/archive.list"
 CUSTOM_ARCHIVE_DETAILS="$CUSTOM_TEMP_DIR/archive.details"
 CUSTOM_STAGE_DIR="$CUSTOM_TEMP_DIR/toolchain"
+
+CUSTOM_ACTIONLINT_VERSION="1.7.12"
+case "$CUSTOM_BLOOD_PLATFORM" in
+  linux-x86_64)
+    CUSTOM_ACTIONLINT_ARCH="amd64"
+    CUSTOM_ACTIONLINT_SHA256="8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+    ;;
+  linux-arm64)
+    CUSTOM_ACTIONLINT_ARCH="arm64"
+    CUSTOM_ACTIONLINT_SHA256="325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6"
+    ;;
+  *) __blood_die 69 "unsupported actionlint platform: $CUSTOM_BLOOD_PLATFORM" ;;
+esac
+CUSTOM_ACTIONLINT_ARCHIVE="actionlint_${CUSTOM_ACTIONLINT_VERSION}_linux_${CUSTOM_ACTIONLINT_ARCH}.tar.gz"
+CUSTOM_ACTIONLINT_URL="https://github.com/rhysd/actionlint/releases/download/v${CUSTOM_ACTIONLINT_VERSION}"
+CUSTOM_ACTIONLINT_FILE="$CUSTOM_TEMP_DIR/$CUSTOM_ACTIONLINT_ARCHIVE"
+if ! curl -q -fLSs --proto '=https' --tlsv1.2 --connect-timeout 20 \
+  --max-time 300 --retry 3 "$CUSTOM_ACTIONLINT_URL/$CUSTOM_ACTIONLINT_ARCHIVE" \
+  -o "$CUSTOM_ACTIONLINT_FILE"; then
+  __blood_die 69 "could not download actionlint $CUSTOM_ACTIONLINT_VERSION"
+fi
+CUSTOM_ACTIONLINT_ACTUAL="$(sha256sum "$CUSTOM_ACTIONLINT_FILE" | awk '{print $1}')"
+if [ "$CUSTOM_ACTIONLINT_ACTUAL" != "$CUSTOM_ACTIONLINT_SHA256" ]; then
+  __blood_die 78 "SHA-256 verification failed for actionlint"
+fi
+if ! tar -xzf "$CUSTOM_ACTIONLINT_FILE" --no-same-owner --no-same-permissions \
+  -C "$CUSTOM_TEMP_DIR" actionlint; then
+  __blood_die 78 "could not extract actionlint"
+fi
+install -m 0755 "$CUSTOM_TEMP_DIR/actionlint" /usr/local/bin/actionlint
+actionlint -version
+
+npm install --global --no-audit --no-fund markdownlint-cli2@0.18.1
+markdownlint-cli2 --version
 
 if ! curl -q -fLSs --proto '=https' --tlsv1.2 --connect-timeout 20 \
   --max-time 300 --retry 3 "$CUSTOM_RELEASE_URL/SHA256SUMS.txt" \
