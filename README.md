@@ -1,6 +1,11 @@
 ## 👋 Welcome to blood 🚀  
 
 blood README  
+
+## Included tooling
+
+The image includes `bash`, `shfmt`, `shellcheck`, `actionlint`, `markdownlint-cli2`,
+`jq`, and `yq`. It also includes the Blood compiler and its Clang toolchain.
   
   
 ## Install my system scripts  
