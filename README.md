@@ -6,6 +6,8 @@ blood README
 
 The image includes `bash`, `shfmt`, `shellcheck`, `actionlint`, `markdownlint-cli2`,
 `jq`, and `yq`. It also includes the Blood compiler and its Clang toolchain.
+For GUI tests it carries a virtual display: `Xvfb`, `xdotool`, ImageMagick,
+headless `sway`, `grim` and software Mesa rendering.
   
   
 ## Install my system scripts  
