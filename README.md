@@ -5,7 +5,8 @@ blood README
 ## Included tooling
 
 The image includes `bash`, `shfmt`, `shellcheck`, `actionlint`, `markdownlint-cli2`,
-`jq`, and `yq`. It also includes the Blood compiler and its Clang toolchain.
+`jq`, and `yq`. It also includes the Blood compiler, its Clang toolchain and
+the musl headers for `amd64` and `arm64`, so static builds cross-compile.
 For GUI tests it carries a virtual display: `Xvfb`, `xdotool`, ImageMagick,
 headless `sway`, `grim` and software Mesa rendering.
   

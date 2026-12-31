@@ -42,6 +42,18 @@ elif command -v trust >/dev/null 2>&1; then
   trust extract-compat
 fi
 
+# musl headers and libraries of the other architecture, so static builds cross-compile
+case "$(dpkg --print-architecture)" in
+amd64) CUSTOM_CROSS_ARCH="arm64" ;;
+arm64) CUSTOM_CROSS_ARCH="amd64" ;;
+*) CUSTOM_CROSS_ARCH="" ;;
+esac
+if [ -n "$CUSTOM_CROSS_ARCH" ]; then
+  dpkg --add-architecture "$CUSTOM_CROSS_ARCH"
+  apt-get update
+  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "musl-dev:$CUSTOM_CROSS_ARCH"
+fi
+
 # - - - - - - - - - - - - - - - - - - - - - - - - -
 # Set the exit code
 exitCode=$?

@@ -48,7 +48,7 @@ ARG PHP_SERVER
 ARG SHELL_OPTS
 ARG DEBIAN_FRONTEND
 
-ARG PACK_LIST="bash build-essential ca-certificates clang cmake coreutils curl findutils gawk git grep gzip jq yq nodejs npm lld make pkg-config sed shfmt shellcheck tar tini libclang-dev libc6-dev libssl-dev zlib1g-dev xvfb xdotool imagemagick sway grim libgl1-mesa-dri mesa-vulkan-drivers fonts-dejavu-core "
+ARG PACK_LIST="bash build-essential ca-certificates clang cmake coreutils curl findutils gawk git grep gzip jq yq nodejs npm lld make musl-dev pkg-config sed shfmt shellcheck tar tini libclang-dev libc6-dev libssl-dev zlib1g-dev xvfb xdotool imagemagick sway grim libgl1-mesa-dri mesa-vulkan-drivers fonts-dejavu-core "
 
 ENV ENV=~/.profile
 ENV SHELL="/bin/sh"
