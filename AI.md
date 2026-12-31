@@ -1075,7 +1075,7 @@ cd "$HOME/Projects/github/dockersrc/{name}" && buildx all
 `Dockerfile`; versioned variants get `build.{ver}.yml` (named `Build and Push {ver}`, no
 schedule trigger, fixed version tag only). All actions are SHA-pinned — never tag-pinned.
 
-- **Triggers:** `push` to `main`, a schedule every 3 days (`cron: "0 0 */3 * *"`, UTC; no monthly schedule), `workflow_dispatch`
+- **Triggers:** `push` to `main`, a daily schedule at 00:00 UTC (`cron: "0 0 * * *"`), `workflow_dispatch`
 - **Registry strategy:** always logs in to the Gitea registry with a package-scoped token
   (`secrets.PKG_REGISTRY_TOKEN`, user `vars.PKG_REGISTRY_USER` falling back to
   `github.actor`, host `vars.PKG_REGISTRY` falling back to `github.server_url` without its
