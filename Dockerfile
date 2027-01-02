@@ -2,7 +2,7 @@
 ARG IMAGE_NAME="blood"
 ARG PHP_SERVER="blood"
 ARG BUILD_DATE="202612271005"
-ARG LANGUAGE="en_US.UTF-8"
+ARG LANGUAGE="C.UTF-8"
 ARG TIMEZONE="America/New_York"
 ARG WWW_ROOT_DIR="/usr/local/share/httpd/default"
 ARG PATH="/usr/local/etc/docker/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -48,7 +48,7 @@ ARG PHP_SERVER
 ARG SHELL_OPTS
 ARG DEBIAN_FRONTEND
 
-ARG PACK_LIST="bash build-essential ca-certificates clang cmake coreutils curl findutils gawk git grep gzip jq yq nodejs npm lld make musl-dev pkg-config sed shfmt shellcheck tar tini libclang-dev libc6-dev libssl-dev zlib1g-dev xvfb xdotool imagemagick sway grim libgl1-mesa-dri mesa-vulkan-drivers fonts-dejavu-core "
+ARG PACK_LIST="bash build-essential ca-certificates clang cmake coreutils curl findutils gawk git grep gzip jq yq nodejs npm lld make musl-dev pkg-config sed shfmt shellcheck sqlite3 tar tini libclang-dev libc6-dev libssl-dev zlib1g-dev xvfb xdotool imagemagick sway grim libgl1-mesa-dri mesa-vulkan-drivers fonts-dejavu-core "
 
 ENV ENV=~/.profile
 ENV SHELL="/bin/sh"
@@ -173,6 +173,7 @@ RUN echo "Deleting unneeded files"; \
   $SHELL_OPTS; \
   pkmgr clean; \
   rm -Rf "/config" "/data" || true; \
+  mkdir -p "/config" "/data" && chmod 0777 "/config" "/data"; \
   rm -rf /etc/systemd/system/*.wants/* || true; \
   rm -rf /lib/systemd/system/systemd-update-utmp* || true; \
   rm -rf /lib/systemd/system/anaconda.target.wants/* || true; \

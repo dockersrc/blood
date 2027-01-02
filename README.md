@@ -1,84 +1,78 @@
-## 👋 Welcome to blood 🚀  
+# 👋 Welcome to Blood 🚀
 
-blood README  
+A multi-architecture development image for the alpha Blood programming language.
+The image installs the latest published Blood release when it is built.
 
 ## Included tooling
 
-The image includes `bash`, `shfmt`, `shellcheck`, `actionlint`, `markdownlint-cli2`,
-`jq`, and `yq`. It also includes the Blood compiler, its Clang toolchain and
-the musl headers for `amd64` and `arm64`, so static builds cross-compile.
-For GUI tests it carries a virtual display: `Xvfb`, `xdotool`, ImageMagick,
-headless `sway`, `grim` and software Mesa rendering.
-  
-  
-## Install my system scripts  
+The image includes `bash`, `shfmt`, `shellcheck`, `actionlint`,
+`markdownlint-cli2`, `jq`, `yq`, and the SQLite command-line tools. It also
+includes the Blood compiler, Clang,
+and musl development headers for Linux `amd64` and `arm64` builds. GUI tests
+can use `Xvfb`, `xdotool`, ImageMagick, headless `sway`, `grim`, and software
+Mesa rendering.
+
+## Install my system scripts
 
 ```shell
- sudo bash -c "$(curl -q -LSsf "https://github.com/systemmgr/installer/raw/main/install.sh")"
- sudo systemmgr --config && sudo systemmgr install scripts  
+sudo bash -c "$(curl -q -LSsf "https://github.com/systemmgr/installer/raw/main/install.sh")"
+sudo systemmgr --config && sudo systemmgr install scripts
 ```
-  
-## Automatic install/update  
-  
+
+## Automatic install/update
+
 ```shell
-dockermgr update blood
+dockermgr update os blood
 ```
-  
+
 ## Install and run container
-  
+
 ```shell
-dockerHome="/srv/$USER/docker/casjaysdev/blood/latest/volumes"
-mkdir -p "$dockerHome"
-git clone "https://github.com/dockermgr/blood" "$HOME/.local/share/CasjaysDev/dockermgr/blood"
-cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/blood/volumes/." "$dockerHome/"
+mkdir -p "/var/lib/srv/root/docker/casjaysdev/blood/latest"
+git clone "https://github.com/dockersrc/blood" "$HOME/.local/share/CasjaysDev/dockermgr/blood"
+cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/blood/rootfs/." "/var/lib/srv/root/docker/casjaysdev/blood/latest/"
 docker run -d \
---restart always \
---privileged \
---name casjaysdev-blood-latest \
---hostname blood \
--e TZ=${TIMEZONE:-America/New_York} \
--v "$dockerHome/data:/data:z" \
--v "$dockerHome/config:/config:z" \
-casjaysdev/blood:latest
+  --restart always \
+  --privileged \
+  --name casjaysdev-blood-latest \
+  --hostname blood \
+  -e "TZ=${TIMEZONE:-America/New_York}" \
+  -v "/var/lib/srv/root/docker/casjaysdev/blood/latest/data:/data:z" \
+  -v "/var/lib/srv/root/docker/casjaysdev/blood/latest/config:/config:z" \
+  casjaysdev/blood:latest
 ```
-  
-## via docker-compose  
-  
+
+## via docker-compose
+
 ```yaml
 services:
-  ProjectName:
-    image: casjaysdev/blood
-    container_name: casjaysdev-blood
+  blood:
+    image: casjaysdev/blood:latest
+    container_name: casjaysdev-blood-latest
     environment:
       - TZ=America/New_York
       - HOSTNAME=blood
     volumes:
-      - "/srv/$USER/docker/casjaysdev/blood/latest/volumes/data:/data:z"
-      - "/srv/$USER/docker/casjaysdev/blood/latest/volumes/config:/config:z"
+      - "/var/lib/srv/root/docker/casjaysdev/blood/latest/data:/data:z"
+      - "/var/lib/srv/root/docker/casjaysdev/blood/latest/config:/config:z"
     restart: always
 ```
-  
-## Get source files  
-  
-```shell
-dockermgr download src casjaysdev/blood
-```
-  
-OR
-  
-```shell
-git clone "https://github.com/casjaysdev/blood" "$HOME/Projects/github/casjaysdev/blood"
-```
-  
-## Build container  
-  
-```shell
-cd "$HOME/Projects/github/casjaysdev/blood"
-buildx 
-```
-  
-## Authors  
-  
-🤖 casjay: [Github](https://github.com/casjay) 🤖  
-⛵ casjaysdev: [Github](https://github.com/casjaysdev) [Docker](https://hub.docker.com/u/casjaysdev) ⛵  
 
+## Get source files
+
+```shell
+dockermgr download src os blood
+```
+
+## Build container
+
+```shell
+git clone "https://github.com/dockersrc/blood" "$HOME/Projects/github/dockersrc/blood"
+cd "$HOME/Projects/github/dockersrc/blood" && buildx all
+```
+
+## Authors
+
+🤖 casjay: [GitHub](https://github.com/casjay) 🤖
+⛵ casjaysdev: [GitHub](https://github.com/dockersrc)
+[Docker](https://hub.docker.com/u/casjaysdev) ⛵
